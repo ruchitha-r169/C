@@ -1,0 +1,88 @@
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main()
+{
+    int size, rate, n, packet, bucket=0;
+
+    cout << "Enter bucket size: ";
+    cin >> size;
+
+    cout << "Enter output rate: ";
+    cin >> rate;
+
+    cout << "Enter number of arrivals: ";
+    cin >> n;
+
+    for(int i=0; i<n; i++)
+    {
+        cout << "Enter incoming packets: ";
+        cin >> packet;
+
+        bucket += packet;
+
+        if(bucket > size)
+        {
+            cout << "Dropped: " << bucket-size << endl;
+            bucket = size;
+        }
+
+        int sent = min(bucket,rate);
+        bucket -= sent;
+
+        cout << "Sent: " << sent << endl;
+        cout << "Remaining: " << bucket << endl;
+    }
+
+    while(bucket > 0)
+    {
+        int sent = min(bucket,rate);
+        bucket -= sent;
+        cout << "Sent: " << sent << endl;
+    }
+
+    return 0;
+}
+
+
+
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+int main()
+{
+    int size, rate, n, packet, tokens=0;
+
+    cout << "Enter bucket size: ";
+    cin >> size;
+
+    cout << "Enter token generation rate: ";
+    cin >> rate;
+
+    cout << "Enter number of arrivals: ";
+    cin >> n;
+
+    for(int i=0; i<n; i++)
+    {
+        tokens = min(size,tokens+rate);
+
+        cout << "Available tokens: " << tokens << endl;
+
+        cout << "Enter packet size: ";
+        cin >> packet;
+
+        if(packet <= tokens)
+        {
+            tokens -= packet;
+            cout << "Packet transmitted" << endl;
+        }
+        else
+            cout << "Packet dropped" << endl;
+
+        cout << "Remaining tokens: " << tokens << endl;
+    }
+
+    return 0;
+}
