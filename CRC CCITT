@@ -1,0 +1,42 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+string crc(string data)
+{
+    string g = "10001000000100001";
+
+    for(int i=0; i+16<data.length(); i++)
+    {
+        if(data[i]=='1')
+        {
+            for(int j=0; j<17; j++)
+                data[i+j] = (data[i+j]==g[j]) ? '0':'1';
+        }
+    }
+
+    return data.substr(data.length()-16);
+}
+
+int main()
+{
+    string data, rem, received;
+
+    cout << "Enter binary data: ";
+    cin >> data;
+
+    rem = crc(data + string(16,'0'));
+
+    cout << "CRC: " << rem << endl;
+    cout << "Transmitted data: " << data+rem << endl;
+
+    cout << "Enter received data: ";
+    cin >> received;
+
+    if(crc(received)==string(16,'0'))
+        cout << "No error detected";
+    else
+        cout << "Error detected";
+
+    return 0;
+}
