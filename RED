@@ -1,0 +1,46 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main()
+{
+    int n, q;
+    double avg=0, w=0.5, p;
+    int minth=5, maxth=10;
+
+    srand(time(0));
+
+    cout << "Enter number of packets: ";
+    cin >> n;
+
+    for(int i=0; i<n; i++)
+    {
+        cout << "Enter current queue size: ";
+        cin >> q;
+
+        avg = (1-w)*avg + w*q;
+
+        cout << "Average queue: " << avg << endl;
+
+        if(avg < minth)
+            cout << "Packet accepted" << endl;
+
+        else if(avg >= maxth)
+            cout << "Packet dropped" << endl;
+
+        else
+        {
+            p = (avg-minth)/(maxth-minth);
+
+            double r = (double)rand()/RAND_MAX;
+
+            if(r < p)
+                cout << "Packet randomly dropped" << endl;
+            else
+                cout << "Packet accepted" << endl;
+        }
+    }
+
+    return 0;
+}
