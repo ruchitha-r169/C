@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+int power(int a, int b, int n)
+{
+    int result = 1;
+
+    for(int i=0; i<b; i++)
+        result = (result*a)%n;
+
+    return result;
+}
+
+int main()
+{
+    int p=3, q=11, e=3, d=1;
+    int n=p*q;
+    int phi=(p-1)*(q-1);
+    int m, c;
+
+    while((d*e)%phi != 1)
+        d++;
+
+    cout << "Enter message (0 to 32): ";
+    cin >> m;
+
+    c = power(m,e,n);
+
+    cout << "Encrypted message: " << c << endl;
+    cout << "Decrypted message: " << power(c,d,n);
+
+    return 0;
+}
