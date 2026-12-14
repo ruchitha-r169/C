@@ -1,0 +1,79 @@
+#include <iostream>
+#include <fstream>
+#include <cstring>
+#include <arpa/inet.h>
+#include <unistd.h>
+using namespace std;
+
+int main()
+{
+    int s = socket(AF_INET, SOCK_STREAM, 0);
+
+    sockaddr_in a{};
+    a.sin_family = AF_INET;
+    a.sin_port = htons(8080);
+    a.sin_addr.s_addr = INADDR_ANY;
+
+    bind(s, (sockaddr*)&a, sizeof(a));
+    listen(s, 1);
+
+    cout << "Waiting for client...\n";
+    int c = accept(s, NULL, NULL);
+
+    char name[100] = {};
+    recv(c, name, 99, 0);
+
+    ifstream file(name);
+    string line;
+
+    if(!file)
+        send(c, "File not found", 14, 0);
+    else
+    {
+        while(getline(file, line))
+        {
+            line += "\n";
+            send(c, line.c_str(), line.size(), 0);
+        }
+    }
+
+    close(c);
+    close(s);
+}
+
+
+
+
+#include <iostream>
+#include <cstring>
+#include <arpa/inet.h>
+#include <unistd.h>
+using namespace std;
+
+int main()
+{
+    int s = socket(AF_INET, SOCK_STREAM, 0);
+
+    sockaddr_in a{};
+    a.sin_family = AF_INET;
+    a.sin_port = htons(8080);
+    a.sin_addr.s_addr = inet_addr("127.0.0.1");
+
+    connect(s, (sockaddr*)&a, sizeof(a));
+
+    char name[100], buffer[1024];
+
+    cout << "Enter filename: ";
+    cin >> name;
+
+    send(s, name, strlen(name), 0);
+
+    int n;
+    while((n = recv(s, buffer, 1023, 0)) > 0)
+    {
+        buffer[n] = '\0';
+        cout << buffer;
+    }
+
+    close(s);
+}
